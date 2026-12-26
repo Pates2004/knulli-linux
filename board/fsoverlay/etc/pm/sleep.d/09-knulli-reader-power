@@ -21,7 +21,9 @@ def main():
             pass
         return
     commands = {"suspend": b"L", "resume": b"U", "thaw": b"U", "shutdown": b"Q", "reboot": b"R"}
-    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+    # pm-utils also passes the sleep method, for example "resume suspend".
+    pm_hook_call = len(sys.argv) == 3 and sys.argv[1] in ("suspend", "resume", "thaw")
+    if (len(sys.argv) != 2 and not pm_hook_call) or sys.argv[1] not in commands:
         return
     command = commands[sys.argv[1]]
     if command == b"U":
